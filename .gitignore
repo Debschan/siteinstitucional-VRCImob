@@ -10,3 +10,9 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .vercel
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts

@@ -26,6 +26,22 @@ npm run dev                  # http://localhost:3000
 | `npm start` | Servidor de produção (depois do build) |
 | `npm run lint` | ESLint (regras do Next.js e de Core Web Vitals) |
 | `npm run typecheck` | Verificação de tipos com TypeScript |
+| `npm run preview` | Compila com OpenNext e roda no runtime do Cloudflare Workers (local) |
+| `npm run deploy` | Compila e publica no Cloudflare Workers (requer login no Wrangler) |
+
+## Hospedagem — Cloudflare Workers
+
+O site roda no Cloudflare Workers com o adaptador [OpenNext](https://opennext.js.org/cloudflare). A configuração fica em `wrangler.jsonc`, onde o Worker se chama `siteinstitucional-vrcimob`, e em `open-next.config.ts`.
+
+Para publicar automaticamente a cada merge no `main`, use os **Workers Builds**:
+
+1. No painel da Cloudflare, abra **Workers & Pages → siteinstitucional-vrcimob → Settings → Builds** e conecte o repositório do GitHub, branch `main`.
+2. **Build command:** `npx opennextjs-cloudflare build`
+3. **Deploy command:** `npx wrangler deploy`
+4. Em **Build variables and secrets**, defina `NEXT_PUBLIC_SITE_URL`. Se for usar o formulário, defina também `CONTACT_WEBHOOK_URL` (e `CONTACT_WEBHOOK_TOKEN`, se houver) como variáveis de runtime em **Settings → Variables and Secrets**, marcando o token como *Secret*.
+5. Para o domínio próprio, vá em **Settings → Domains & Routes → Add → Custom domain**.
+
+Se preferir publicar manualmente pelo terminal: `npx wrangler login` e depois `npm run deploy`.
 
 ## Estrutura
 
