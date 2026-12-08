@@ -34,6 +34,23 @@ export interface SiteConfig {
   social: Partial<Record<SocialNetwork, string>>;
 }
 
+/**
+ * Normaliza a URL pública do site: aceita valores sem protocolo (assume https)
+ * e, se o valor for inválido, usa um fallback em vez de quebrar o build.
+ */
+function resolveSiteUrl(raw: string | undefined): string {
+  const fallback = "http://localhost:3000";
+  const value = raw?.trim();
+  if (!value) return fallback;
+  const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  try {
+    return new URL(withProtocol).origin;
+  } catch {
+    console.warn(`[site] NEXT_PUBLIC_SITE_URL inválida ("${value}"). Usando ${fallback}.`);
+    return fallback;
+  }
+}
+
 export const siteConfig: SiteConfig = {
   name: "V.R.C Imobiliária",
   legalName: "V.R.C Imobiliária",
@@ -42,7 +59,7 @@ export const siteConfig: SiteConfig = {
   description:
     "Corretoria imobiliária com foco na Zona Sul de São Paulo. Atendimento consultivo para comprar, vender ou alugar com segurança, transparência e suporte completo — da avaliação de mercado à entrega das chaves.",
   region: "Zona Sul de São Paulo",
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000",
+  url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   locale: "pt_BR",
   // ⚠️ [EXEMPLO] Dados fictícios para demonstração. Substitua pelos oficiais
   // e altere isExampleData para false antes de publicar.
