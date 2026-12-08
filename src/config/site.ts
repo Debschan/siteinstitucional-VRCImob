@@ -20,6 +20,8 @@ export interface SiteConfig {
   locale: string;
   /** Registro no CRECI (obrigatório para corretoras). */
   creci: string | null;
+  /** true enquanto os dados de contato forem fictícios (exibe aviso no rodapé). */
+  isExampleData: boolean;
   contact: {
     /** Telefone no formato de exibição, ex.: "(11) 0000-0000". */
     phone: string | null;
@@ -42,16 +44,22 @@ export const siteConfig: SiteConfig = {
   region: "Zona Sul de São Paulo",
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000",
   locale: "pt_BR",
-  creci: null, // [PENDENTE] Número do CRECI
+  // ⚠️ [EXEMPLO] Dados fictícios para demonstração. Substitua pelos oficiais
+  // e altere isExampleData para false antes de publicar.
+  isExampleData: true,
+  creci: "00000-J", // [EXEMPLO]
   contact: {
-    phone: null, // [PENDENTE] Telefone comercial
-    whatsapp: null, // [PENDENTE] Número de WhatsApp (o botão só aparece quando preenchido)
-    email: null, // [PENDENTE] E-mail comercial
-    address: null, // [PENDENTE] Endereço do escritório
-    businessHours: null, // [PENDENTE] Horário de atendimento
+    phone: "(11) 0000-0000", // [EXEMPLO]
+    whatsapp: "5511000000000", // [EXEMPLO] apenas dígitos, com DDI e DDD
+    email: "contato@exemplo.com.br", // [EXEMPLO]
+    address: "Rua Exemplo, 123 – Zona Sul, São Paulo – SP", // [EXEMPLO]
+    businessHours: "Segunda a sexta, das 9h às 18h · Sábado, das 9h às 13h", // [EXEMPLO]
   },
   social: {
-    // [PENDENTE] Ex.: instagram: "https://instagram.com/perfil"
+    // [EXEMPLO] Links genéricos; troque pelos perfis oficiais
+    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/",
+    linkedin: "https://www.linkedin.com/",
   },
 };
 

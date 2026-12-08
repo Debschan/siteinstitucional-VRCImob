@@ -115,7 +115,11 @@ export function Footer() {
           <p>
             © {year} {siteConfig.legalName}. Todos os direitos reservados.
           </p>
-          <p>{siteConfig.tagline}</p>
+          {siteConfig.isExampleData ? (
+            <p className="text-amber-300/80">Dados de contato ilustrativos (exemplo).</p>
+          ) : (
+            <p>{siteConfig.tagline}</p>
+          )}
         </div>
       </Container>
     </footer>

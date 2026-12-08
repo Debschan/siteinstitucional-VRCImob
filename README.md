@@ -52,7 +52,9 @@ src/
 
 ## ⚠️ Informações pendentes (conteúdo provisório)
 
-Nenhum dado institucional foi inventado. Os campos ainda não fornecidos ficam como `null` em `src/config/site.ts`. Enquanto estiverem assim, o site mostra o selo **"A definir"** ou esconde o elemento.
+Os dados de contato em `src/config/site.ts` são **fictícios, apenas para demonstração** (marcados com `[EXEMPLO]`): CRECI `00000-J`, telefone `(11) 0000-0000`, WhatsApp, e-mail `contato@exemplo.com.br`, endereço "Rua Exemplo, 123", horário e links genéricos de redes sociais. Enquanto `isExampleData` for `true`, o rodapé exibe o aviso "Dados de contato ilustrativos (exemplo)".
+
+**Antes de publicar:** substitua todos os campos `[EXEMPLO]` pelos dados oficiais e altere `isExampleData` para `false`. Um campo definido como `null` mostra o selo **"A definir"** ou esconde o elemento.
 
 - [ ] Logotipo oficial. Hoje há um monograma provisório em `src/components/layout/Logo.tsx` e `src/app/icon.svg`
 - [ ] Número do CRECI
